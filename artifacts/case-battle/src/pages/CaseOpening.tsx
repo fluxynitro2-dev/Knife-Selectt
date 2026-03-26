@@ -117,7 +117,12 @@ export default function CaseOpening() {
     setIsSpinning(true);
     // Reset track position instantly
     setSpinOffset(0);
-    
+
+    // Immediately deduct the cost from the displayed balance
+    queryClient.setQueryData(getGetMeQueryKey(), (old: any) =>
+      old ? { ...old, balance: old.balance - currentCase.price } : old
+    );
+
     // Call API
     openMutation.mutate({ caseId });
   };
