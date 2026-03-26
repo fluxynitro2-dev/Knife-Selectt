@@ -10,7 +10,7 @@ export function Navbar() {
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { data: user, isLoading } = useGetMe({
-    query: { retry: false, staleTime: 1000 * 60 * 5 }
+    query: { retry: false, staleTime: 1000 * 10, refetchInterval: 1000 * 10 }
   });
 
   const logoutMutation = useLogout({
