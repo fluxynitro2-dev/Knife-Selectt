@@ -48,6 +48,27 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+- `artifacts/api-server` — Express API server (serves `/api/*`)
+- `artifacts/case-battle` — React + Vite frontend (served at `/`)
+
+## Key Features
+
+- **Withdraw system**: Users select knives from their inventory to withdraw (not coins). Knife selection replaces the old coin-amount input.
+- **Inventory tracking**: When a case is opened, the won knife is added to the user's inventory (`user_inventory` table). Items stay "available" until withdrawn.
+- **Withdraw flow**: POST `/api/withdraw` accepts `{ inventoryIds: number[], robloxUsername: string }`. Marks selected items as "withdrawn" and sends a Discord webhook.
+- **Inventory endpoint**: GET `/api/inventory` returns user's knife inventory with item details.
+
+## Database Tables
+
+- `users`, `sessions` — auth
+- `cases`, `case_items` — case data
+- `drops` — case opening events
+- `user_inventory` — knives owned by each user (status: "available" | "withdrawn")
+- `withdraws` — withdrawal requests (robloxUsername based)
+- `withdraw_items` — which inventory items are in each withdrawal
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

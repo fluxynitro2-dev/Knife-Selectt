@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Fredoka', sans-serif;
+  --font-sans: 'Nunito', sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Rarity Colors */
+  --color-rarity-common: hsl(220, 10%, 60%);
+  --color-rarity-uncommon: hsl(140, 70%, 50%);
+  --color-rarity-rare: hsl(210, 90%, 55%);
+  --color-rarity-ultrarare: hsl(280, 80%, 60%);
+  --color-rarity-legendary: hsl(40, 95%, 55%);
+}
+
+:root {
+  --background: 226 50% 8%;
+  --foreground: 210 40% 98%;
+  
+  --card: 226 45% 12%;
+  --card-foreground: 210 40% 98%;
+  
+  --popover: 226 45% 12%;
+  --popover-foreground: 210 40% 98%;
+  
+  --primary: 3 90% 58%; /* Bright Roblox Red */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 210 90% 55%; /* Electric Blue */
+  --secondary-foreground: 0 0% 100%;
+  
+  --muted: 226 30% 20%;
+  --muted-foreground: 215 20% 65%;
+  
+  --accent: 280 80% 60%; /* Purple accent */
+  --accent-foreground: 210 40% 98%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  
+  --border: 226 40% 20%;
+  --input: 226 40% 18%;
+  --ring: 3 90% 58%;
+
+  --radius: 1rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased font-sans min-h-screen relative;
+    background-image: url('/images/bg-pattern.png');
+    background-size: 400px;
+    background-blend-mode: overlay;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-wide;
+  }
+}
+
+/* Custom Cartoony Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background)); 
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border)); 
+  border-radius: 10px;
+  border: 3px solid hsl(var(--background));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary)); 
+}
+
+/* Animations */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+/* Utilities for cartoony effects */
+.text-stroke-sm {
+  -webkit-text-stroke: 1px rgba(0,0,0,0.8);
+}
+.text-stroke-md {
+  -webkit-text-stroke: 2px rgba(0,0,0,0.8);
+}
+.cartoony-shadow {
+  box-shadow: 0 6px 0 0 rgba(0,0,0,0.4);
+}
+.cartoony-shadow-sm {
+  box-shadow: 0 4px 0 0 rgba(0,0,0,0.4);
+}

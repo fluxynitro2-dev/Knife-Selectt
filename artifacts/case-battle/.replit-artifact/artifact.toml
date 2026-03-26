@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "KnifeCase - Case Battle"
+version = "1.0.0"
+id = "artifacts/case-battle"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20065
+
+[services.development]
+run = "pnpm --filter @workspace/case-battle run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/case-battle", "run", "build" ]
+publicDir = "artifacts/case-battle/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20065"
+BASE_PATH = "/"

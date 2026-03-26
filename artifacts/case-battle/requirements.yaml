@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For page transitions and the roulette case opening animation"
+  "clsx": "For conditional class names in cartoony components"
+  "tailwind-merge": "For merging tailwind classes in cartoony components"
+
+images:
+  - path: "artifacts/case-battle/public/images/logo.png"
+    description: "A fun, bold, cartoony logo that says 'KnifeCase' in a thick 3D comic font, bright electric blue and bright orange gradient, dark stroke outline, Roblox simulator style UI asset, transparent background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/case-battle/public/images/bg-pattern.png"
+    description: "A repeating background pattern of subtle cartoon stars, lightning bolts, and abstract geometric shapes in very dark navy blue and slightly lighter navy blue, low contrast, perfect for a website background"
+    aspect_ratio: "16:9"
+
+notes:
+  - Assumes React Query hooks from @workspace/api-client-react are fully functional.
+  - Case opening roulette animation requires exact timing to sync with React state.
+  - API URLs for images are mapped to /api/images/.
