@@ -1,7 +1,7 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { userInventoryTable, caseItemsTable } from "@workspace/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { requireAuth } from "../middleware/auth.js";
 
 const router: IRouter = Router();
@@ -25,7 +25,7 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
       })
       .from(userInventoryTable)
       .innerJoin(caseItemsTable, eq(userInventoryTable.itemId, caseItemsTable.id))
-      .where(eq(userInventoryTable.userId, userId))
+      .where(and(eq(userInventoryTable.userId, userId), eq(userInventoryTable.status, "available")))
       .orderBy(userInventoryTable.acquiredAt);
 
     return res.json(items.map(i => ({

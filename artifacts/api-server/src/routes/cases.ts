@@ -70,7 +70,7 @@ router.post("/:caseId/open", requireAuth, async (req: Request, res: Response) =>
     }
 
     const itemValue = parseFloat(wonItem.value);
-    const newBalance = balance - price + itemValue;
+    const newBalance = balance - price;
 
     await db.update(usersTable)
       .set({ balance: newBalance.toFixed(2), totalOpened: sql`${usersTable.totalOpened} + 1` })
