@@ -116,7 +116,7 @@ export default function Withdraw() {
           </motion.div>
           <h2 className="text-4xl font-display text-white text-stroke-sm mb-3">Request Sent!</h2>
           <p className="text-muted-foreground font-bold mb-2 text-lg">Your knife withdrawal has been submitted.</p>
-          <p className="text-muted-foreground font-bold mb-8">Our team will process it within <span className="text-yellow-400">24–48 hours</span>.</p>
+          <p className="text-muted-foreground font-bold mb-8">Your Robux will be delivered within <span className="text-yellow-400">24–48 hours</span>.</p>
           <div className="flex gap-4 justify-center">
             <CartoonyButton variant="secondary" size="lg" onClick={() => setSubmitted(false)}>
               New Request
@@ -296,7 +296,7 @@ export default function Withdraw() {
                 { icon: "🔪", label: "Select knives from your inventory" },
                 { icon: "🎮", label: "Enter your Roblox username" },
                 { icon: <Send className="w-4 h-4" />, label: "Submit your request" },
-                { icon: <Clock className="w-4 h-4" />, label: "Knives delivered within 24–48 hours" },
+                { icon: <Clock className="w-4 h-4" />, label: "Robux delivered within 24–48 hours" },
               ].map((step, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/50 flex items-center justify-center shrink-0 text-sm text-primary font-bold">

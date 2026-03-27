@@ -27,6 +27,20 @@ export function getRarityClasses(rarity: string) {
   return 'bg-gray-400 border-gray-600 text-white';
 }
 
+export function getItemColor(color: string): string {
+  const map: Record<string, string> = {
+    gray:   '#9ca3af',
+    green:  '#22c55e',
+    red:    '#ef4444',
+    purple: '#a855f7',
+    gold:   '#fbbf24',
+    violet: '#8b5cf6',
+    yellow: '#facc15',
+    orange: '#f97316',
+  };
+  return map[color?.toLowerCase()] || '#9ca3af';
+}
+
 export function getRarityGradient(rarity: string) {
   const r = rarity.toLowerCase();
   if (r.includes('legendary')) return 'from-yellow-400/20 to-yellow-600/40 border-yellow-500';

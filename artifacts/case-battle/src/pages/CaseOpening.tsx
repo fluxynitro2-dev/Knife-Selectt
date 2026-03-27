@@ -3,7 +3,7 @@ import { useRoute, Link } from "wouter";
 import { useGetCases, useOpenCase, useGetMe, getGetMeQueryKey, type CaseItem } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { CartoonyButton } from "@/components/ui/CartoonyButton";
-import { cn, getRarityColor, getRarityGradient, formatCoins } from "@/lib/utils";
+import { cn, getRarityColor, getRarityGradient, getItemColor, formatCoins } from "@/lib/utils";
 import { playTick, playWin, unlockAudio } from "@/lib/sounds";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Loader2, Sparkles } from "lucide-react";
@@ -197,12 +197,12 @@ export default function CaseOpening() {
                 style={{ 
                   width: ITEM_WIDTH - 16, // account for mx-2 (8px each side)
                   height: ITEM_WIDTH - 16,
-                  borderColor: getRarityColor(item.rarity),
+                  borderColor: getItemColor(item.color),
                   opacity: (!isSpinning && showResult && idx !== WIN_INDEX) ? 0.3 : 1
                 }}
               >
                 <div className="h-24 w-24 flex items-center justify-center relative">
-                  <div className="absolute inset-0 blur-xl opacity-40 rounded-full" style={{ backgroundColor: getRarityColor(item.rarity) }} />
+                  <div className="absolute inset-0 blur-xl opacity-40 rounded-full" style={{ backgroundColor: getItemColor(item.color) }} />
                   <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain relative z-10 drop-shadow-lg" />
                 </div>
                 <div className="mt-2 text-center">
@@ -250,7 +250,7 @@ export default function CaseOpening() {
                   "relative max-w-lg w-full bg-card rounded-[2rem] p-8 flex flex-col items-center border-8 cartoony-shadow",
                   getRarityGradient(wonItem.rarity)
                 )}
-                style={{ borderColor: getRarityColor(wonItem.rarity) }}
+                style={{ borderColor: getItemColor(wonItem.color) }}
               >
                 <Sparkles className="absolute top-4 right-4 w-8 h-8 text-yellow-400 animate-pulse" />
                 <Sparkles className="absolute bottom-4 left-4 w-6 h-6 text-white animate-pulse delay-150" />
@@ -258,12 +258,12 @@ export default function CaseOpening() {
                 <h3 className="text-4xl font-display text-white text-stroke-md mb-2 text-center uppercase tracking-widest">
                   YOU WON!
                 </h3>
-                <p className="text-xl font-bold mb-8" style={{ color: getRarityColor(wonItem.rarity) }}>
+                <p className="text-xl font-bold mb-8" style={{ color: getItemColor(wonItem.color) }}>
                   {wonItem.rarity} Item
                 </p>
 
                 <div className="relative w-64 h-64 mb-8">
-                  <div className="absolute inset-0 blur-[60px] opacity-60 rounded-full" style={{ backgroundColor: getRarityColor(wonItem.rarity) }} />
+                  <div className="absolute inset-0 blur-[60px] opacity-60 rounded-full" style={{ backgroundColor: getItemColor(wonItem.color) }} />
                   <motion.img 
                     initial={{ rotate: -15, scale: 0.8 }}
                     animate={{ rotate: 0, scale: 1.1 }}
@@ -304,11 +304,11 @@ export default function CaseOpening() {
             <div 
               key={item.id} 
               className="bg-card/50 rounded-2xl border-2 p-3 flex flex-col items-center hover:bg-card transition-colors"
-              style={{ borderColor: getRarityColor(item.rarity) }}
+              style={{ borderColor: getItemColor(item.color) }}
             >
               <img src={item.imageUrl} alt={item.name} className="w-16 h-16 object-contain drop-shadow-md mb-2" />
               <p className="text-xs font-bold text-white text-center truncate w-full">{item.name}</p>
-              <p className="text-[10px] font-black mt-1" style={{ color: getRarityColor(item.rarity) }}>{item.chance}%</p>
+              <p className="text-[10px] font-black mt-1" style={{ color: getItemColor(item.color) }}>{item.chance}%</p>
             </div>
           ))}
         </div>
