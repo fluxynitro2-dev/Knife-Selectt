@@ -4,6 +4,7 @@ import { useGetCases, useOpenCase, useGetMe, getGetMeQueryKey, type CaseItem } f
 import { useQueryClient } from "@tanstack/react-query";
 import { CartoonyButton } from "@/components/ui/CartoonyButton";
 import { cn, getRarityColor, getRarityGradient, formatCoins } from "@/lib/utils";
+import { playTick, playWin, unlockAudio } from "@/lib/sounds";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Loader2, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -31,6 +32,7 @@ export default function CaseOpening() {
   const [spinOffset, setSpinOffset] = useState(0);
   
   const trackRef = useRef<HTMLDivElement>(null);
+  const tickIntervalRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Initialize track with random items
   useEffect(() => {
@@ -64,6 +66,30 @@ export default function CaseOpening() {
     setSpinOffset(0);
   };
 
+  const stopTicks = () => {
+    if (tickIntervalRef.current) {
+      clearInterval(tickIntervalRef.current);
+      tickIntervalRef.current = null;
+    }
+  };
+
+  const startTicks = () => {
+    stopTicks();
+    // Start fast ticks that slow down as spin decelerates
+    const startTime = Date.now();
+    const schedule = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / SPIN_DURATION_MS, 1);
+      // Interval goes from 40ms (fast) → 200ms (slow) as spin decelerates
+      const interval = 40 + progress * progress * 160;
+      playTick();
+      if (elapsed < SPIN_DURATION_MS - 100) {
+        tickIntervalRef.current = setTimeout(schedule, interval);
+      }
+    };
+    tickIntervalRef.current = setTimeout(schedule, 40);
+  };
+
   const openMutation = useOpenCase({
     mutation: {
       onSuccess: (data) => {
@@ -71,7 +97,6 @@ export default function CaseOpening() {
         generateTrack(data.item);
         
         // Calculate offset to perfectly center the WIN_INDEX item
-        // The container is relative, we want the center of item WIN_INDEX to be in the center of the viewport
         const centerOffset = (window.innerWidth / 2) - (ITEM_WIDTH / 2);
         const targetOffset = -(WIN_INDEX * ITEM_WIDTH) + centerOffset;
         
@@ -82,15 +107,17 @@ export default function CaseOpening() {
           setSpinOffset(targetOffset + randomNudge);
         }, 100);
 
-        // Wait for spin to finish
+        // Wait for spin to finish then reveal
         setTimeout(() => {
+          stopTicks();
           setIsSpinning(false);
           setShowResult(true);
-          // Update user balance optimistically
+          playWin(data.item.rarity);
           queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
         }, SPIN_DURATION_MS + 200);
       },
       onError: (error: any) => {
+        stopTicks();
         setIsSpinning(false);
         toast({
           title: "Error opening case",
@@ -112,18 +139,18 @@ export default function CaseOpening() {
       return;
     }
 
+    unlockAudio();
     setShowResult(false);
     setWonItem(null);
     setIsSpinning(true);
-    // Reset track position instantly
     setSpinOffset(0);
+    startTicks();
 
     // Immediately deduct the cost from the displayed balance
     queryClient.setQueryData(getGetMeQueryKey(), (old: any) =>
       old ? { ...old, balance: old.balance - currentCase.price } : old
     );
 
-    // Call API
     openMutation.mutate({ caseId });
   };
 

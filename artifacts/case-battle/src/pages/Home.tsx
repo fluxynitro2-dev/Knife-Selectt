@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { CartoonyButton } from "@/components/ui/CartoonyButton";
 import { getRarityColor, formatCoins } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Package, Lock } from "lucide-react";
+import { Package } from "lucide-react";
 
 export default function Home() {
   const { data: cases, isLoading } = useGetCases();
@@ -75,13 +75,6 @@ export default function Home() {
               </div>
             </motion.div>
           ))}
-          
-          {/* Coming Soon placeholder */}
-          <div className="bg-card/50 rounded-3xl border-4 border-dashed border-border flex flex-col items-center justify-center p-8 opacity-60">
-            <Lock className="w-16 h-16 text-muted-foreground mb-4" />
-            <h3 className="text-2xl font-display text-muted-foreground text-stroke-sm">SECRET CASE</h3>
-            <p className="text-sm font-bold mt-2">Unlocks at Level 10</p>
-          </div>
         </div>
       ) : (
         <div className="text-center py-20 bg-card rounded-3xl border-4 border-border cartoony-shadow">

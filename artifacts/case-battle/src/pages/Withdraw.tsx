@@ -126,25 +126,25 @@ export default function Withdraw() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12">
+    <div className="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-12">
 
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-10"
+        className="text-center mb-6 sm:mb-10"
       >
-        <div className="inline-flex items-center gap-3 bg-green-500/10 border-2 border-green-500/30 rounded-full px-6 py-2 mb-5">
+        <div className="inline-flex items-center gap-2 bg-green-500/10 border-2 border-green-500/30 rounded-full px-4 py-1.5 mb-4">
           <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-green-400 font-bold text-sm uppercase tracking-widest">Withdrawals Open</span>
+          <span className="text-green-400 font-bold text-xs uppercase tracking-widest">Withdrawals Open</span>
         </div>
-        <h1 className="text-6xl font-display text-white text-stroke-md drop-shadow-2xl mb-3">
+        <h1 className="text-3xl sm:text-5xl font-display text-white text-stroke-md drop-shadow-2xl mb-2">
           WITHDRAW <span className="text-green-400">KNIVES</span>
         </h1>
-        <p className="text-muted-foreground font-bold text-lg">Select knives from your inventory to withdraw to Roblox</p>
+        <p className="text-muted-foreground font-bold text-sm sm:text-lg">Select knives from your inventory to withdraw to Roblox</p>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 sm:gap-8">
 
         {/* Left: Inventory */}
         <motion.div
@@ -194,7 +194,7 @@ export default function Withdraw() {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto pr-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 max-h-[400px] sm:max-h-[540px] overflow-y-auto pr-1">
               {availableItems.map(item => {
                 const selected = selectedIds.includes(item.id);
                 return (
@@ -252,7 +252,7 @@ export default function Withdraw() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.15 }}
-          className="lg:col-span-2 space-y-5"
+          className="lg:col-span-2 space-y-4"
         >
 
           {/* Selected Summary */}
@@ -285,8 +285,8 @@ export default function Withdraw() {
             )}
           </div>
 
-          {/* How It Works */}
-          <div className="bg-card border-4 border-border rounded-3xl p-5 cartoony-shadow">
+          {/* How It Works - hidden on mobile to save space */}
+          <div className="hidden sm:block bg-card border-4 border-border rounded-3xl p-5 cartoony-shadow">
             <h3 className="text-white font-display text-lg mb-4">HOW IT WORKS</h3>
             <div className="space-y-3">
               {[
