@@ -5,6 +5,7 @@ import { CartoonyButton } from "@/components/ui/CartoonyButton";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { formatCoins, getRarityClasses } from "@/lib/utils";
+import { playWithdrawal, unlockAudio } from "@/lib/sounds";
 import { Loader2, CheckCircle, Clock, Send, Package, X, CheckSquare, Square } from "lucide-react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
@@ -25,6 +26,7 @@ export default function Withdraw() {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
         queryClient.invalidateQueries({ queryKey: getGetInventoryQueryKey() });
+        playWithdrawal();
         setSubmitted(true);
         setSelectedIds([]);
         setRobloxUsername("");
@@ -58,6 +60,7 @@ export default function Withdraw() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    unlockAudio();
     if (selectedIds.length === 0) {
       toast({ title: "No knives selected", description: "Please select at least one knife to withdraw", variant: "destructive" });
       return;

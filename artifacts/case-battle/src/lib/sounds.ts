@@ -2,76 +2,85 @@ let ctx: AudioContext | null = null;
 
 function getCtx(): AudioContext {
   if (!ctx) ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+  if (ctx.state === "suspended") ctx.resume();
   return ctx;
 }
 
-function playTone(freq: number, duration: number, type: OscillatorType = "square", vol = 0.08) {
+function note(freq: number, startSec: number, duration: number, type: OscillatorType = "sine", vol = 0.15) {
   const c = getCtx();
   const osc = c.createOscillator();
   const gain = c.createGain();
   osc.connect(gain);
   gain.connect(c.destination);
   osc.type = type;
-  osc.frequency.setValueAtTime(freq, c.currentTime);
-  gain.gain.setValueAtTime(vol, c.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + duration);
-  osc.start(c.currentTime);
-  osc.stop(c.currentTime + duration);
+  osc.frequency.setValueAtTime(freq, c.currentTime + startSec);
+  gain.gain.setValueAtTime(vol, c.currentTime + startSec);
+  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + startSec + duration);
+  osc.start(c.currentTime + startSec);
+  osc.stop(c.currentTime + startSec + duration + 0.01);
 }
 
-// Single tick used during reel spinning
+// Tick sound during reel spinning
 export function playTick() {
-  playTone(800, 0.04, "square", 0.06);
+  note(900, 0, 0.03, "square", 0.05);
 }
 
-// Win melody — pitch/richness scales with rarity
+// Coin received — cheerful ascending chime (plays in Navbar when balance increases)
+export function playCoinReceived() {
+  note(523, 0.00, 0.10, "sine", 0.14);
+  note(659, 0.10, 0.10, "sine", 0.14);
+  note(784, 0.20, 0.15, "sine", 0.14);
+  note(1047, 0.35, 0.25, "sine", 0.12);
+}
+
+// Withdrawal submitted — confident "whoosh" + low confirm tone
+export function playWithdrawal() {
+  // Descending sweep
+  const c = getCtx();
+  const osc = c.createOscillator();
+  const gain = c.createGain();
+  osc.connect(gain);
+  gain.connect(c.destination);
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(800, c.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(200, c.currentTime + 0.3);
+  gain.gain.setValueAtTime(0.2, c.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.4);
+  osc.start(c.currentTime);
+  osc.stop(c.currentTime + 0.45);
+  // Confirm ping after
+  note(440, 0.35, 0.18, "sine", 0.12);
+  note(554, 0.50, 0.25, "sine", 0.12);
+}
+
+// Win sound — scales dramatically with rarity
 export function playWin(rarity: string) {
   const r = rarity.toLowerCase();
-  const c = getCtx();
-
-  type Note = [number, number, number]; // [freq, time, duration]
-  let notes: Note[];
 
   if (r.includes("legendary")) {
-    // Big triumphant fanfare
-    notes = [
-      [523, 0.00, 0.12], [659, 0.12, 0.12], [784, 0.24, 0.12],
-      [1047, 0.36, 0.25], [1047, 0.65, 0.15], [1175, 0.85, 0.35],
-    ];
+    // Grand fanfare
+    note(523, 0.00, 0.12); note(659, 0.12, 0.12); note(784, 0.24, 0.12);
+    note(1047, 0.36, 0.20); note(1047, 0.60, 0.12); note(1175, 0.76, 0.12);
+    note(1319, 0.92, 0.40, "sine", 0.20);
+    // Add shimmer
+    note(2093, 0.92, 0.40, "sine", 0.06);
   } else if (r.includes("epic")) {
-    notes = [
-      [440, 0.00, 0.1], [554, 0.12, 0.1], [659, 0.24, 0.1], [880, 0.38, 0.25],
-    ];
+    note(440, 0.00, 0.10); note(554, 0.12, 0.10);
+    note(659, 0.24, 0.10); note(880, 0.38, 0.30, "sine", 0.18);
+    note(1108, 0.55, 0.25, "sine", 0.10);
   } else if (r.includes("rare")) {
-    notes = [
-      [392, 0.00, 0.1], [494, 0.13, 0.1], [587, 0.26, 0.2],
-    ];
+    note(392, 0.00, 0.10); note(494, 0.13, 0.10);
+    note(587, 0.26, 0.22, "sine", 0.16);
+    note(740, 0.45, 0.18, "sine", 0.10);
   } else if (r.includes("uncommon")) {
-    notes = [
-      [330, 0.00, 0.1], [415, 0.14, 0.18],
-    ];
+    note(330, 0.00, 0.10); note(415, 0.14, 0.20, "sine", 0.14);
   } else {
-    notes = [
-      [262, 0.00, 0.08], [330, 0.12, 0.12],
-    ];
+    // common
+    note(262, 0.00, 0.08, "sine", 0.10); note(330, 0.12, 0.12);
   }
-
-  notes.forEach(([freq, time, duration]) => {
-    const osc = c.createOscillator();
-    const gain = c.createGain();
-    osc.connect(gain);
-    gain.connect(c.destination);
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, c.currentTime + time);
-    gain.gain.setValueAtTime(0.18, c.currentTime + time);
-    gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + time + duration);
-    osc.start(c.currentTime + time);
-    osc.stop(c.currentTime + time + duration + 0.01);
-  });
 }
 
-// Unlock the AudioContext on first user gesture (iOS requirement)
+// Unlock AudioContext on first user gesture (required by browsers)
 export function unlockAudio() {
-  if (ctx && ctx.state === "suspended") ctx.resume();
-  if (!ctx) getCtx();
+  getCtx();
 }

@@ -2,9 +2,11 @@ import { Link, useLocation } from "wouter";
 import { useGetMe, useLogout } from "@workspace/api-client-react";
 import { CartoonyButton } from "@/components/ui/CartoonyButton";
 import { formatCoins } from "@/lib/utils";
+import { playCoinReceived, unlockAudio } from "@/lib/sounds";
 import { LogOut, Coins, ShieldCheck, Download } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getGetMeQueryKey } from "@workspace/api-client-react";
+import { useEffect, useRef } from "react";
 
 export function Navbar() {
   const [, setLocation] = useLocation();
@@ -12,6 +14,18 @@ export function Navbar() {
   const { data: user, isLoading } = useGetMe({
     query: { retry: false, staleTime: 1000 * 10, refetchInterval: 1000 * 10 }
   });
+
+  const prevBalanceRef = useRef<number | null>(null);
+
+  // Play coin sound when balance increases (e.g. admin adds coins)
+  useEffect(() => {
+    if (!user) return;
+    const prev = prevBalanceRef.current;
+    if (prev !== null && user.balance > prev) {
+      playCoinReceived();
+    }
+    prevBalanceRef.current = user.balance;
+  }, [user?.balance]);
 
   const logoutMutation = useLogout({
     mutation: {
@@ -23,7 +37,10 @@ export function Navbar() {
   });
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-card/90 backdrop-blur-md border-b-4 border-border cartoony-shadow">
+    <nav
+      className="sticky top-0 z-50 w-full bg-card/90 backdrop-blur-md border-b-4 border-border cartoony-shadow"
+      onClick={unlockAudio}
+    >
       {/* Main row */}
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         
